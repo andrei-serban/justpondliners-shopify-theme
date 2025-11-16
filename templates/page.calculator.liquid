@@ -1,0 +1,1065 @@
+<div class="page-content">
+
+  <article class="site-page" data-template-page>
+    <header class="page-masthead">
+      <h1 class="page-title">
+        {{ page.title }}
+      </h1>
+    </header>
+
+    {% if page.content != blank %}
+    <div class="page-content rte">
+      {{ page.content }}
+    </div>
+    {% endif %}
+  </article>
+
+
+  <div class="site-page nullsStep1">
+
+    <div class="stepTitle">Step 1 - Select Your Pond’s Shape:</div>
+    <div class="hc-flex-row">
+      <div class="four columns alpha nullsImage">
+        <img class="circleSelect" onclick="genel('circle')" src="{{ 'circle.png' | asset_url }}">
+      </div>
+      <div class="four columns nullsImage">
+        <img class="ovalSelect"  onclick="genel('oval')" src="{{ 'oval.png' | asset_url }}">
+      </div>
+      <div class="four columns nullsImage">
+        <img class="rectangleSelect" onclick="genel('rectangle')" src="{{ 'rectangle.png' | asset_url }}">
+      </div>
+      <div class="four columns omega nullsImage">
+        <img onclick="genel('other')" src="{{ 'other.png' | asset_url }}">
+      </div>
+    </div>
+  </div>
+
+  <div class="site-page nullsStep2">
+    <div class="stepTitle">STEP 2 – Enter Values & Calculate:</div>
+    <div class="ten columns alpha nullsImage">
+      <img class="nullsSelected" src="{{ 'circle.png' | asset_url }}">
+    </div>
+    <div class="six columns nullsImage omega">
+      <table style="width:100%;border: none;" class="nullsTable" >
+        <tbody>
+          <tr class="nullsCircle">
+            <td><span class="enter">RADIUS:</span></td>
+            <td style="text-align:left">
+              <input type="text" id="nullsRadius" class="nullsField" style="max-width:170px; ">
+            </td>
+          </tr>
+          <tr class="nullsOval nullsRectangle">
+            <td><span class="enter">WIDTH:</span></td>
+            <td style="text-align:left">
+              <input type="text" id="nullsWidth" class="nullsField" style="max-width:170px; ">
+            </td>
+          </tr>
+          <tr class="nullsOval nullsRectangle">
+            <td><span class="enter">LENGTH:</span></td>
+            <td style="text-align:left">
+              <input type="text" id="nullsLength" class="nullsField" style="max-width:170px; ">
+            </td>
+          </tr>
+
+
+          <tr class="nullsOval nullsRectangle nullsCircle">
+            <td><span class="enter">MAXIMUM DEPTH:</span></td>
+            <td style="text-align:left">
+              <input type="text" id="nullsDepth" class="nullsField" style="max-width:170px; ">
+            </td>
+          </tr>
+
+
+
+
+          <tr>
+            <td><span class="enter">&nbsp;</span></td>
+            <td style="text-align:left"><input type="button" onclick="islem()" value="Calculate" class="calcButton" data-islem="" style="max-width:170px; "></td>
+          </tr>
+        </tbody></table>
+      <div class="errorMessage"></div>
+    </div>
+  </div>
+
+  <div class= "site-page nullsStep4">
+    <div class="stepTitle">Contact Us</div>
+    <div class="four columns alpha nullsImage">
+      <img class="nullsSelected" src="{{ 'other.png' | asset_url }}">
+    </div>
+    <div class="twelve columns nullsContactText omega">
+      <div class="stepTitleSmall">Please contact our Pond Techs at 323-433-1540.</div>
+      <input type="button" onclick="contactGit()" value="Contact Us" style="max-width:170px; ">
+    </div>
+  </div>
+
+  <div class="site-page nullsStep3">
+    <div class="stepTitle">Results :</div>
+    <div class="nullsResult"></div>
+  </div>
+  
+  <!-- HC - Recommended products - 31 Aug '20 -->
+  <div class="recommended-products">
+    <h2 class="stepTitle">Suggested For You:</h2>
+    <ul class="productgrid--items">
+      <li class="liner-product productgrid--item  imagestyle--medium"></li>
+      {% assign product = all_products['pond-underlayment'] %}
+      {% include 'product-grid-item' %}
+    </ul>
+  </div>
+  
+</div>
+<style>
+    .nullsImage{
+      position:relative;
+        text-align: center;
+        -webkit-transition: all 0.5s ease;
+     -moz-transition: all 0.5s ease;
+       -o-transition: all 0.5s ease;
+      -ms-transition: all 0.5s ease;
+          transition: all 0.5s ease;
+    }
+    .stepTitle{
+        font-size: 21px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        margin-top: 50px;
+    }
+    .stepTitleSmall{
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    .nullsContactText{
+        padding-top: 4%;
+        text-align: center;
+    }
+    .nullsImage img{
+        cursor: pointer;
+        transition: 0.4s;
+    }
+  /**/
+    .nullsImage:hover{
+      transform: translate(10px, 0px);
+    }
+  
+    .nullsTable tr,td{
+        border: none !important;
+        padding: 0px !important;
+    }
+    .nullsResult{
+        text-align: center;
+    }
+  .hc-flex-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+  }
+  .site-page.nullsStep2 {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.site-page.nullsStep2 .stepTitle {
+    flex: 1 0 100%;
+}
+
+.site-page.nullsStep2 .ten.columns.alpha.nullsImage {
+    flex: 1 1 auto;
+}
+
+.site-page.nullsStep2 .six.columns.nullsImage.omega {
+    flex: 0 1 15%;
+}
+
+.page-content {
+    width: 1200px;
+    max-width: 90vw;
+}
+
+input.calcButton, .nullsContactText input[type="button"] {
+    background: #dc5454;
+    transition: all 200ms ease 0s;
+    color: #ffffff;
+    border: 0;
+    padding: 10px 20px;
+    text-align: center;
+    cursor: pointer;
+    font-family: "Roboto";
+    font-weight: normal;
+    font-size: 16px;
+    text-transform: uppercase;
+    display: inline-block;
+    box-shadow: inset 0 -3px rgba(0,0,0,0.1);
+    -webkit-font-smoothing: antialiased;
+    font-smoothing: antialiased;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+span.enter {
+    white-space: nowrap;
+    font-size: 16px;
+    color: #555555;
+    padding: 0 20px;
+}
+
+.nullsField {-webkit-box-sizing: border-box;-moz-box-sizing: border-box;box-sizing: border-box;border: 1px solid #dce0e0;padding: 11px 10px;outline: none;-moz-border-radius: 4px;-webkit-border-radius: 4px;border-radius: 4px;font: 13px "HelveticaNeue-Light", "Helvetica Neue Light", "Helvetica Neue", Helvetica, Arial, sans-serif;color: #565a5c;width: 100%;margin: 0;max-width: 100%;display: block;margin-bottom: 15px;background: #fff;transition: border-color 0.2s linear, box-shadow 0.2s ease;-webkit-transition: border-color 0.2s linear, box-shadow 0.2s ease;-webkit-appearance: none;-moz-appearance: none;-ms-appearance: none;appearance: none;}
+
+.container {
+    position: relative;
+    width: 1200px;
+    margin: 0 auto;
+    padding: 0
+}
+
+.column,.columns {
+    float: left;
+    display: inline;
+    margin-left: 10px;
+    margin-right: 10px
+}
+
+.row {
+    margin-bottom: 20px
+}
+
+.column.alpha,.columns.alpha {
+    margin-left: 0
+}
+
+.column.omega,.columns.omega {
+    margin-right: 0
+}
+
+.container .one.column {
+    width: 55px
+}
+
+.container .two.columns {
+    width: 130px
+}
+
+.container .three.columns {
+    width: 205px
+}
+
+.container .four.columns {
+    width: 280px
+}
+
+.container .five.columns {
+    width: 355px
+}
+
+.container .six.columns {
+    width: 430px
+}
+
+.container .seven.columns {
+    width: 505px
+}
+
+.container .eight.columns {
+    width: 580px
+}
+
+.container .nine.columns {
+    width: 655px
+}
+
+.container .ten.columns {
+    width: 730px
+}
+
+.container .eleven.columns {
+    width: 805px
+}
+
+.container .twelve.columns {
+    width: 880px
+}
+
+.container .thirteen.columns {
+    width: 955px
+}
+
+.container .fourteen.columns {
+    width: 1030px
+}
+
+.container .fifteen.columns {
+    width: 1105px
+}
+
+.container .sixteen.columns {
+    width: 1180px
+}
+
+.container .one-third.column {
+    width: 380px
+}
+
+.container .two-thirds.column {
+    width: 780px
+}
+
+.container .one-fifth.column {
+    width: 220px
+}
+
+.container .offset-by-one {
+    padding-left: 75px
+}
+
+.container .offset-by-two {
+    padding-left: 150px
+}
+
+.container .offset-by-three {
+    padding-left: 225px
+}
+
+.container .offset-by-four {
+    padding-left: 300px
+}
+
+.container .offset-by-five {
+    padding-left: 375px
+}
+
+.container .offset-by-six {
+    padding-left: 450px
+}
+
+.container .offset-by-seven {
+    padding-left: 525px
+}
+
+.container .offset-by-eight {
+    padding-left: 600px
+}
+
+.container .offset-by-nine {
+    padding-left: 675px
+}
+
+.container .offset-by-ten {
+    padding-left: 750px
+}
+
+.container .offset-by-eleven {
+    padding-left: 825px
+}
+
+.container .offset-by-twelve {
+    padding-left: 900px
+}
+
+.container .offset-by-thirteen {
+    padding-left: 975px
+}
+
+.container .offset-by-fourteen {
+    padding-left: 1050px
+}
+
+.container .offset-by-fifteen {
+    padding-left: 1125px
+}
+
+@media only screen and (min-width: 960px) and (max-width: 1199px) {
+    .container {
+        position:relative;
+        width: 960px;
+        margin: 0 auto;
+        padding: 0
+    }
+
+    .container .column,.container .columns {
+        float: left;
+        display: inline;
+        margin-left: 10px;
+        margin-right: 10px
+    }
+
+    .row {
+        margin-bottom: 20px
+    }
+
+    .column.alpha,.columns.alpha {
+        margin-left: 0
+    }
+
+    .column.omega,.columns.omega {
+        margin-right: 0
+    }
+
+    .container .one.column,.container .one.columns {
+        width: 40px
+    }
+
+    .container .two.columns {
+        width: 100px
+    }
+
+    .container .three.columns {
+        width: 160px
+    }
+
+    .container .four.columns {
+        width: 220px
+    }
+
+    .container .five.columns {
+        width: 280px
+    }
+
+    .container .six.columns {
+        width: 340px
+    }
+
+    .container .seven.columns {
+        width: 400px
+    }
+
+    .container .eight.columns {
+        width: 460px
+    }
+
+    .container .nine.columns {
+        width: 520px
+    }
+
+    .container .ten.columns {
+        width: 580px
+    }
+
+    .container .eleven.columns {
+        width: 640px
+    }
+
+    .container .twelve.columns {
+        width: 700px
+    }
+
+    .container .thirteen.columns {
+        width: 760px
+    }
+
+    .container .fourteen.columns {
+        width: 820px
+    }
+
+    .container .fifteen.columns {
+        width: 880px
+    }
+
+    .container .sixteen.columns {
+        width: 940px
+    }
+
+    .container .one-third.column {
+        width: 300px
+    }
+
+    .container .two-thirds.column {
+        width: 620px
+    }
+
+    .container .one-fifth.column {
+        width: 172px
+    }
+
+    .container .offset-by-one {
+        padding-left: 60px
+    }
+
+    .container .offset-by-two {
+        padding-left: 120px
+    }
+
+    .container .offset-by-three {
+        padding-left: 180px
+    }
+
+    .container .offset-by-four {
+        padding-left: 240px
+    }
+
+    .container .offset-by-five {
+        padding-left: 300px
+    }
+
+    .container .offset-by-six {
+        padding-left: 360px
+    }
+
+    .container .offset-by-seven {
+        padding-left: 420px
+    }
+
+    .container .offset-by-eight {
+        padding-left: 480px
+    }
+
+    .container .offset-by-nine {
+        padding-left: 540px
+    }
+
+    .container .offset-by-ten {
+        padding-left: 600px
+    }
+
+    .container .offset-by-eleven {
+        padding-left: 660px
+    }
+
+    .container .offset-by-twelve {
+        padding-left: 720px
+    }
+
+    .container .offset-by-thirteen {
+        padding-left: 780px
+    }
+
+    .container .offset-by-fourteen {
+        padding-left: 840px
+    }
+
+    .container .offset-by-fifteen {
+        padding-left: 900px
+    }
+}
+
+@media only screen and (min-width: 768px) and (max-width: 959px) {
+    .container {
+        width:768px
+    }
+
+    .container .column,.container .columns {
+        margin-left: 10px;
+        margin-right: 10px
+    }
+
+    .column.alpha,.columns.alpha {
+        margin-left: 0;
+        margin-right: 10px
+    }
+
+    .column.omega,.columns.omega {
+        margin-right: 0;
+        margin-left: 10px
+    }
+
+    .alpha.omega {
+        margin-left: 0;
+        margin-right: 0
+    }
+
+    .container .one.column,.container .one.columns {
+        width: 28px
+    }
+
+    .container .two.columns {
+        width: 76px
+    }
+
+    .container .three.columns {
+        width: 124px
+    }
+
+    .container .four.columns {
+        width: 172px
+    }
+
+    .container .five.columns {
+        width: 220px
+    }
+
+    .container .six.columns {
+        width: 268px
+    }
+
+    .container .seven.columns {
+        width: 316px
+    }
+
+    .container .eight.columns {
+        width: 364px
+    }
+
+    .container .nine.columns {
+        width: 412px
+    }
+
+    .container .ten.columns {
+        width: 460px
+    }
+
+    .container .eleven.columns {
+        width: 508px
+    }
+
+    .container .twelve.columns {
+        width: 556px
+    }
+
+    .container .thirteen.columns {
+        width: 604px
+    }
+
+    .container .fourteen.columns {
+        width: 652px
+    }
+
+    .container .fifteen.columns {
+        width: 700px
+    }
+
+    .container .sixteen.columns {
+        width: 748px
+    }
+
+    .container .one-third.column {
+        width: 236px
+    }
+
+    .container .two-thirds.column {
+        width: 492px
+    }
+
+    .container .one-fifth.column {
+        width: 133px
+    }
+
+    .container .offset-by-one {
+        padding-left: 48px
+    }
+
+    .container .offset-by-two {
+        padding-left: 96px
+    }
+
+    .container .offset-by-three {
+        padding-left: 144px
+    }
+
+    .container .offset-by-four {
+        padding-left: 192px
+    }
+
+    .container .offset-by-five {
+        padding-left: 240px
+    }
+
+    .container .offset-by-six {
+        padding-left: 288px
+    }
+
+    .container .offset-by-seven {
+        padding-left: 336px
+    }
+
+    .container .offset-by-eight {
+        padding-left: 384px
+    }
+
+    .container .offset-by-nine {
+        padding-left: 432px
+    }
+
+    .container .offset-by-ten {
+        padding-left: 480px
+    }
+
+    .container .offset-by-eleven {
+        padding-left: 528px
+    }
+
+    .container .offset-by-twelve {
+        padding-left: 576px
+    }
+
+    .container .offset-by-thirteen {
+        padding-left: 624px
+    }
+
+    .container .offset-by-fourteen {
+        padding-left: 672px
+    }
+
+    .container .offset-by-fifteen {
+        padding-left: 720px
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    .container {
+        width:300px
+    }
+
+    .container .columns,.container .column {
+        margin: 0
+    }
+
+    .container .one.column,.container .one.columns,.container .two.columns,.container .three.columns,.container .four.columns,.container .five.columns,.container .six.columns,.container .seven.columns,.container .eight.columns,.container .nine.columns,.container .ten.columns,.container .eleven.columns,.container .twelve.columns,.container .thirteen.columns,.container .fourteen.columns,.container .fifteen.columns,.container .sixteen.columns,.container .one-third.column,.container .two-thirds.column {
+        width: 300px
+    }
+
+    .container .one-fifth.column {
+        width: 140px
+    }
+
+    .container .one-fifth.column:nth-child(2n) {
+        margin-left: 20px
+    }
+
+    .container .thumbnail.even,.container .thumbnail.odd {
+        width: 140px !important
+    }
+
+    .container div.thumbnail.even {
+        clear: left
+    }
+
+    .container div.thumbnail.odd {
+        margin-left: 20px
+    }
+
+    br.product_clear {
+        display: none
+    }
+
+    .container .offset-by-one,.container .offset-by-two,.container .offset-by-three,.container .offset-by-four,.container .offset-by-five,.container .offset-by-six,.container .offset-by-seven,.container .offset-by-eight,.container .offset-by-nine,.container .offset-by-ten,.container .offset-by-eleven,.container .offset-by-twelve,.container .offset-by-thirteen,.container .offset-by-fourteen,.container .offset-by-fifteen {
+        padding-left: 0
+    }
+}
+
+@media only screen and (min-width: 480px) and (max-width: 767px) {
+    .container {
+        width:420px
+    }
+
+    .container .columns,.container .column {
+        margin: 0
+    }
+
+    .container .one.column,.container .one.columns,.container .two.columns,.container .three.columns,.container .four.columns,.container .five.columns,.container .six.columns,.container .seven.columns,.container .eight.columns,.container .nine.columns,.container .ten.columns,.container .eleven.columns,.container .twelve.columns,.container .thirteen.columns,.container .fourteen.columns,.container .fifteen.columns,.container .sixteen.columns,.container .one-third.column,.container .two-thirds.column {
+        width: 420px
+    }
+
+    .container .one-fifth.column {
+        width: 200px
+    }
+
+    .container .one-fifth.column:nth-child(2n) {
+        margin-left: 20px
+    }
+
+    .container .thumbnail.even,.container .thumbnail.odd {
+        width: 200px !important
+    }
+
+    .container div.thumbnail.even {
+        clear: left
+    }
+
+    .container div.thumbnail.odd {
+        margin-left: 20px
+    }
+
+    br.product_clear {
+        display: none
+    }
+  
+}
+  .site-page.nullsStep4 {
+    display: flex;
+    flex-flow: row wrap;
+}
+  .four.columns.alpha.nullsImage {
+    flex: 1 0 auto;
+}
+  .stepTitle {
+    flex: 1 1 100%;
+}
+  
+/* HC - Recommended products - 31 Aug '20 */
+  .recommended-products {
+    display: none;
+    margin-top: 30px;
+  }
+</style>
+
+<script>
+    function hide() {
+        $('.nullsStep2').hide();
+        $('.nullsStep3').hide();
+        $('.nullsStep4').hide();
+    }
+    hide();
+    var durum=0;
+    function islem() {
+        var nedir=$(".calcButton").attr("data-islem");
+        console.log(nedir);
+        var width=$('#nullsWidth').val();
+        var length=$('#nullsLength').val();
+        var depth=$('#nullsDepth').val();
+        var radius=$('#nullsRadius').val();
+        $('.errorMessage').html('');
+        switch (nedir){
+            case "oval":
+                durum=0;
+                sayiKontrol(length, "Length");
+                sayiKontrol(width, "Width");
+                sayiKontrol(depth, "Maximum Depth");
+                durum=1;
+                if(sayiKontrol(length) && sayiKontrol(width) && sayiKontrol(depth))
+                {
+                    averageDepth=depth/2;
+                    Gallons = length * width * averageDepth * 6.7;
+                    sqft = length * width * 0.8;
+                    Cubic = sqft * averageDepth;
+                    Fish = Math.floor((sqft / 2) / 5);
+                    linerlength = roundup5((parseInt(length) + (2 * depth + 1)));
+                    linerwidth = roundup5((parseInt(width) + (2 * depth + 1)));
+                  if(linerwidth < linerlength ) {
+                    linersize = linerwidth + " x " + linerlength;
+                  } else {
+                    linersize = linerlength + " x " + linerwidth;
+                  }
+
+                    var l = length;
+                    var w = width;
+                    var qb = (+l * +w) / 65;
+                    var qg = qb * 0.45;
+                    var qbs = (+l / 10) * .75;
+                    var qgs = (+l / 10) * .5;
+                    qb = commify(qb.toFixed(2))
+                    qg = commify(qg.toFixed(1));
+                    qbs = commify(qbs.toFixed(2));
+                    qgs = commify(qgs.toFixed(2));
+
+                    Boulders = qb;
+                    gravel = qg;
+                    CalcResults("WG", "OVA", linersize,  sqft, Gallons, Cubic, Fish, Boulders, gravel);
+
+                }
+                else{
+                    $('.nullsResult').html("ENTER YOUR VALUES (IN FEET) ABOVE AND PRESS 'CALCULATE'...");
+                }
+                break;
+            case "rectangle":
+                durum=0;
+                sayiKontrol(length, "Length");
+                sayiKontrol(width, "Width");
+                sayiKontrol(depth, "Maximum Depth");
+                durum=1;
+                if(sayiKontrol(length) && sayiKontrol(width) && sayiKontrol(depth))
+                {
+                    averageDepth=depth/2;
+                    Gallons = length * width * averageDepth * 7.48;
+                    sqft = length * width;
+                    Cubic = sqft * averageDepth;
+                    Fish = Math.floor((sqft / 2) / 5);
+                    linerlength = roundup5((parseInt(length) + (2 * depth + 1)));
+                    linerwidth = roundup5((parseInt(width) + (2 * depth + 1)));
+                  if(linerwidth < linerlength ) {
+                    linersize = linerwidth + " x " + linerlength;
+                  } else {
+                    linersize = linerlength + " x " + linerwidth;
+                  }
+
+
+                    var l = length;
+                    var w = width;
+                    var qb = (+l * +w) / 65;
+                    var qg = qb * 0.45;
+                    var qbs = (+l / 10) * .75;
+                    var qgs = (+l / 10) * .5;
+                    qb = commify(qb.toFixed(2))
+                    qg = commify(qg.toFixed(1));
+                    qbs = commify(qbs.toFixed(2));
+                    qgs = commify(qgs.toFixed(2));
+
+                    Boulders = qb;
+                    gravel = qg;
+
+                    CalcResults("WG", "OVA", linersize,  sqft, Gallons, Cubic, Fish, Boulders, gravel);
+
+                }
+                else{
+                    $('.nullsResult').html("ENTER YOUR VALUES (IN FEET) ABOVE AND PRESS 'CALCULATE'...");
+                }
+                break;
+            case "circle":
+                durum=0;
+                sayiKontrol(radius, "Radius");
+                sayiKontrol(depth, "Maximum Depth");
+                durum=1;
+                if(sayiKontrol(radius) && sayiKontrol(depth))
+                {
+                    averageDepth=depth/2;
+                    Gallons =  (2 * radius) * (2*radius) * averageDepth * 5.9;
+                    sqft = 3.14 * (radius * radius);
+                    Cubic = sqft * averageDepth;
+                    Fish = Math.floor((sqft / 2) / 5);                  
+                    linersize = roundup5((2 * radius + (2 * depth + 1))) + " x " + roundup5((2 * radius + (2 * depth + 1)))
+
+                    var l = radius * radius;
+                    var w = radius * radius;
+                    var qb = (+l * +w) / 65;
+                    var qg = qb * 0.45;
+                    var qbs = (+l / 10) * .75;
+                    var qgs = (+l / 10) * .5;
+                    qb = commify(qb.toFixed(2))
+                    qg = commify(qg.toFixed(1));
+                    qbs = commify(qbs.toFixed(2));
+                    qgs = commify(qgs.toFixed(2));
+
+                    Boulders = qb;
+                    gravel = qg;
+
+                    CalcResults("PL", "CIR", linersize, sqft, Gallons, Cubic, Fish, Boulders, gravel);
+
+
+                }
+                else{
+                    $('.nullsResult').html("ENTER YOUR VALUES (IN FEET) ABOVE AND PRESS 'CALCULATE'...");
+                }
+                break;
+        }
+        function roundup5(x) { return (x%5)?x-x%5+5:x }
+
+        function CalcResults(type, calc, linersize,  sqft, Gallons, Cubic, Fish, Boulders, gravel) {
+
+            $('.nullsResult').html('' +
+                '<table cellpadding="5"  cellspacing="10" style="text-align: left;font-size:18px">' +
+                '<tr>' +
+                '    <td style="font-size:18px;text-transform: none;">Your pond is approximately <b class="result7">' + numberWithCommas(Math.round(sqft.toFixed(2))) + ' ft&sup2;</b> (feet squared)  <b> and contains <b class="result8">' + numberWithCommas(Math.round(Gallons.toFixed(2))) + ' </b> gallons of water.</td>' +
+                ' </tr>' +
+                ' <tr>' +
+                '     <td style="font-size:18px;text-transform: none;">We would recommend to put no more than <b class="result9">' + Fish + '</b> five inch fish in your water garden.</td>' +
+                ' </tr>' +
+
+                ' <tr>' +
+                '     <td style="font-size:18px;;text-transform: none;">To build a water garden of the above size, you would need a <b class="result10">' + linersize + '</b> liner, approximately <b class="result11">' + numberWithCommas(Boulders) + '</b> tons of boulders and <b class="result12">' + numberWithCommas(gravel) + '</b> tons of gravel. </td>' +
+                ' </tr>' +
+                '</table>');
+          
+          // HC - Recommended products - 31 Aug '20
+          var linerProduct = '/products/' + linersize.toLowerCase().replace(/ /g,'-') + '-45mil-epdm-pond-liner.js';
+          var moneyFormat = '{{ shop.money_format | strip_html }}';
+          jQuery.getJSON(linerProduct, function(product) {
+
+            $('.liner-product').html('<article class="productitem" data-product-item-content="">' +
+                                     '<a class="productitem--image-link" href="' + product.url + '">' +
+                                     '<figure class="productitem--image">' +
+                                     '<img class="productitem--image-alternate" src="' + (product.images[1]).replace('.jpg', '_x300.jpg') + '" alt="">' +
+                                     '<img class="productitem--image-primary" src="' + (product.featured_image).replace('.jpg', '_x300.jpg') + '" alt="">' +
+                                     '</figure>' +
+                                     '</a>' +
+                                     '<div class="productitem--info">' +
+                                     '<h2 class="productitem--title">' +
+                                     '<a href="' + product.url +'" data-product-page-link="">' + product.title + '</a>' +
+                                     '</h2>' +
+                                     '<div class="productitem--price ">' +
+                                     '<div class="price--main" data-price=""><span class="price--label">' + Shopify.formatMoney(product.price, moneyFormat) + '</span></div>' +
+                                     '</div>' +
+                                     '</div>' +
+                                     '</article>'
+                                    );
+            $('.liner-product').show();              
+          }).done(function() { $('.liner-product').show(); })
+          .fail(function(jqXHR, textStatus, errorThrown) { $('.liner-product').hide(); });
+
+          $('.recommended-products').show();
+
+        }
+
+
+    }
+    function numberWithCommas(x) {
+        return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+
+    function git(id){
+        $("."+id).fadeIn();
+        if(id!="nullsStep4"){
+            $('.nullsStep3').fadeIn();
+        }
+        $('html,body').animate({
+                scrollTop: $("."+id).offset().top-120},
+            'slow');
+
+    }
+    var ovalHelp="{{ 'ovalhelp.png' | asset_url }}";
+    var circleHelp="{{ 'circlehelp.png' | asset_url }}";
+    var rectangleHelp="{{ 'rectanglehelp.png' | asset_url }}";
+    var otherHelp="{{ 'other.png' | asset_url }}";
+    function genel(kim){
+        $('.nullsResult').html("ENTER YOUR VALUES (IN FEET) ABOVE AND PRESS 'CALCULATE'...");
+        $('.nullsOval').fadeOut();
+        $('.nullsRectangle').fadeOut();
+        $('.nullsCircle').fadeOut();
+        hide();
+        $('.errorMessage').html('');
+        switch (kim){
+            case "oval":
+                $('.nullsSelected').attr("src",ovalHelp);
+                $('.nullsOval').fadeIn();
+                break;
+            case "rectangle":
+                $('.nullsSelected').attr("src",rectangleHelp);
+                $('.nullsRectangle').fadeIn();
+                break;
+            case "circle":
+                $('.nullsSelected').attr("src",circleHelp);
+                $('.nullsCircle').fadeIn();
+                break;
+            case "other":
+                //contact butonunu gostericez
+                $('.nullsSelected').attr("src",otherHelp);
+                $('.nullsStep4').fadeIn();
+                git('nullsStep4');
+                break;
+        }
+        if(kim!="other") {
+            $('.calcButton').attr("data-islem", kim);
+            git('nullsStep2');
+        }
+    }
+    function contactGit(){
+        window.top.location.href="https://justpondliners.com/pages/contact-page";
+    }
+    function sayiKontrol(bumu,hangisi){
+        var result = true;
+        if (!isNumber(bumu) || bumu.length==0) {
+            if(durum==0) {
+                $('.errorMessage').append("<div style='color:red'> "+ hangisi +" '" + bumu + "' is not a number.  Please try again.</div>");
+            }
+            result = false;
+        }
+        console.log(bumu.length+"--");
+        return result;
+    }
+    function isNumber(n) {
+        return !isNaN(parseFloat(n)) && isFinite(n);
+    }
+
+    function commify(num) {
+        num += '';
+        x = num.split('.');
+        x1 = x[0];
+        x2 = x.length > 1 ? '.' + x[1] : '';
+        var rgx = /(\d+)(\d{ldelim}3{rdelim})/;
+        while (rgx.test(x1)) {
+            x1 = x1.replace(rgx, '$1' + ',' + '$2');
+        }
+        return x1 + x2;
+    }
+
+</script>

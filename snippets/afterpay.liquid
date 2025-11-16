@@ -1,0 +1,37 @@
+<!-- BEGIN AFTERPAY_PRESENT -->
+<script type="application/javascript" src="https://static-us.afterpay.com/javascript/present-afterpay.js"></script>
+<script>
+ let amount = 0, priceSelector = "", locale = 'en_US';
+ let afterpayLogoColor = "color"; // ['black', 'white', or 'color']
+ let showUpperLimit = false;
+ let currentObserver = { activated: true, isDecimalPrice: true };
+ let minMaxThreshold = { min: 100, max: 200000 };
+ {%case template.name%} 
+    {%when "product"%}
+        amount = {{product.price | json}};    
+        priceSelector= ".price--main"
+        currentObserver = null;
+    {%when "cart"%}     
+        amount = {{cart.total_price | json}};
+        priceSelector = ".cart-title"
+        currentObserver.observerTarget = ".cart-title-total";
+        currentObserver.targetPriceSelector = ".cart-title-total .money";
+    {%when "product" or "cart"%}
+       const apConfig = {
+          afterpayLogoColor, priceSelector,
+          locale, amount, showUpperLimit, minMaxThreshold,
+          mutationObserver: currentObserver
+        };
+       window.addEventListener("load", function(){
+         new presentAfterpay(apConfig).init();
+       })
+  {%endcase%}
+</script>
+<style>
+  .c-afterpay-info-modal-annotation__p{ margin-top: 3px; }
+  .afterpay-link{font-size: 12px; }
+  .afterpay-paragraph{ font-size: 13px;}
+  .afterpay-logo{ width: 86px !important; height: auto !important; }
+  .template-cart .afterpay-paragraph{ text-align: right; margin-top: -30px;}
+</style>
+<!-- END AFTERPAY PRESENT -->
