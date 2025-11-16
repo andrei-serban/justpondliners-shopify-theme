@@ -32807,6 +32807,9 @@ var StaticCart_StaticCart = /*#__PURE__*/function () {
         event.preventDefault();
 
         _this2._editItemQuantity(event, true);
+		setTimeout(() => {
+        	window.location.reload();
+        }, 1000);
       });
       this.$window.on('resize.cart-page', just_debounce_default()(function () {
         return _this2._moveTitleTotal();
